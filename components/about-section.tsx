@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Code, Users, Award, Coffee, Download, ExternalLink } from "lucide-react"
+import { getCareerTimeline, projects } from "@/lib/projects"
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger)
@@ -133,77 +134,13 @@ export function AboutSection() {
   }, [])
 
   const stats = [
-    { number: 15, suffix: "+", label: "Projets Réalisés" },
+    { number: projects.length, suffix: "+", label: "Projets Réalisés" },
     { number: 3, suffix: "+", label: "Années d'Expérience" },
     { number: 5, suffix: "+", label: "Clients Satisfaits" },
     { number: 100, suffix: "%", label: "Satisfaction Client" }
   ]
 
-  const timeline = [
-    {
-      year: "2025",
-      company: "Club des Dirigeants des Associations Maroc",
-      title: "Web Developer - CDDAM",
-      description: "Développement d'une plateforme web complète pour le Club des Dirigeants des Associations Maroc (CDDAM), une communauté dédiée aux leaders associatifs marocains. Solution full-stack moderne intégrant un système de gestion de membres, packs d'adhésion, gestion d'activités et événements, blog interactif, témoignages, partenariats stratégiques, et espace membre MyCDDAM. Architecture robuste avec authentification multi-niveaux, interface d'administration avancée, et support multilingue (FR, AR, EN) via i18next.",
-      technologies: ["Laravel 10", "PHP", "MySQL", "React 18", "React Router", "Vite", "Bootstrap 5.3", "i18next", "Axios", "HTML5", "CSS3", "JavaScript"],
-      achievements: ["Architecture Full-Stack", "Multilingue (FR/AR/EN)", "Gestion complète", "Interface moderne"],
-      url: "https://cddam.org/"
-    },
-    {
-      year: "2025",
-      company: "ToubCar",
-      title: "Web Developer (Freelance)",
-      description: "Développement d'un système complet de gestion de location de voitures avec trois tableaux de bord distincts (Admin, Agence, Client). Plateforme robuste permettant la gestion complète du cycle de location : réservations en ligne, gestion de flotte, suivi des paiements, système de wishlist, et interface d'administration avancée.",
-      technologies: ["Laravel", "Blade", "PHP", "React", "MySQL", "JavaScript", "Tailwind CSS", "Vite"],
-      achievements: ["3 Tableaux de bord", "Gestion multi-rôles", "Système de réservation", "Interface moderne"],
-      url: "https://toubcar.com/"
-    },
-    {
-      year: "2025",
-      company: "Association Initiative Al Amal",
-      title: "Web Developer - Système d'Archivage",
-      description: "Développement d'un système de gestion d'archives RH et Financières avec éditeur Excel intégré. Application web complète permettant la gestion, l'archivage et la recherche de documents RH et financiers avec fonctionnalités avancées d'édition Excel directement dans l'interface.",
-      technologies: ["Laravel", "Blade", "PHP", "MySQL", "Excel API"],
-      achievements: ["Gestion centralisée", "Éditeur Excel intégré", "Recherche avancée"],
-      url: "https://espace.aiais.org/"
-    },
-    {
-      year: "2025",
-      company: "Association Initiative Al Amal",
-      title: "Web Developer (Stage)",
-      description: "Développement d'une plateforme web unifiée pour l'administration, enseignants et étudiants avec automatisation de présence via QR Code et gestion complète des cours, notes et emplois du temps.",
-      technologies: ["Laravel", "HTML5", "CSS3", "JavaScript", "QR Code API"],
-      achievements: ["Automatisation 100%", "Interface intuitive", "Gestion temps réel"],
-      url: null
-    },
-    {
-      year: "2024",
-      company: "Société Telepac Technologie",
-      title: "Web Developer (Stage)",
-      description: "Conception et développement d'une plateforme web de gestion médicale avec interfaces intuitives pour la gestion des dossiers patients, planification des rendez-vous et tableau de bord dynamique.",
-      technologies: ["Laravel", "HTML", "CSS", "JavaScript", "Tailwind CSS"],
-      achievements: ["Solution complète", "Interface ergonomique", "Prêt production"],
-      url: null
-    },
-    {
-      year: "2023",
-      company: "Société SCZ Le Chameau",
-      title: "Web Developer (Stage)",
-      description: "Développement de SuperStock, une plateforme de gestion de stock avec calcul automatique en temps réel, génération de factures et bons de commande PDF, et suivi des mouvements de stock.",
-      technologies: ["Django", "HTML", "CSS", "JavaScript", "Tailwind CSS"],
-      achievements: ["Temps réel", "PDF automatique", "Traçabilité complète"],
-      url: null
-    },
-    {
-      year: "2023",
-      company: "Arcane Studios",
-      title: "Développeur Backend (Freelance)",
-      description: "Développement d'APIs robustes et solutions backend sur mesure incluant systèmes de gestion de données, authentification utilisateurs et logique métier pour projets clients.",
-      technologies: ["Django", "Laravel", "MySQL", "PostgreSQL", "REST APIs"],
-      achievements: ["APIs performantes", "Livraison rapide", "Solutions sur mesure"],
-      url: null
-    }
-  ]
+  const timeline = getCareerTimeline()
 
 
   return (
